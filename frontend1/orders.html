@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>My Orders | NovaCart</title>
+
+<link rel="stylesheet"
+      href="./assets/css/style.css">
+
+<link rel="stylesheet"
+      href="./assets/css/responsive.css">
+
+<link rel="stylesheet"
+      href="./assets/css/animations.css">
+
+</head>
+
+
+<body>
+
+
+<header class="main-header">
+
+<div class="container navbar">
+
+<a href="index.html"
+   class="brand">
+
+<span class="brand-icon">
+✦
+</span>
+
+<span class="brand-name">
+Nova<span>Cart</span>
+</span>
+
+</a>
+
+
+<div class="header-actions">
+
+<a href="index.html"
+   class="icon-button">
+
+<i class="fa-solid fa-house"></i>
+
+</a>
+
+
+<a href="cart.html"
+   class="icon-button">
+
+<i class="fa-solid fa-bag-shopping"></i>
+
+</a>
+
+
+<button
+    class="icon-button"
+    data-logout
+>
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+<main class="section">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div>
+
+<span class="section-label">
+Order history
+</span>
+
+<h2>
+Your Orders
+</h2>
+
+<p>
+Track and review your previous purchases.
+</p>
+
+</div>
+
+</div>
+
+
+<div id="ordersList">
+
+<div class="loading-products">
+
+<div class="spinner"></div>
+
+<p>
+Loading your orders...
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+
+<script src="./assets/js/app.js"></script>
+<script src="./assets/js/script.js"></script>
+
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadOrders
+);
+
+
+async function loadOrders() {
+
+    const container =
+        document.querySelector(
+            "#ordersList"
+        );
+
+
+    const user =
+        NovaCart.getUser();
+
+
+    if (!user) {
+
+        container.innerHTML = `
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    🔐
+                </div>
+
+                <h3>
+                    Login required
+                </h3>
+
+                <p>
+                    Please login to view your orders.
+                </p>
+
+                <a
+                    href="login.html"
+                    class="primary-button"
+                >
+                    Login
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    try {
+
+        const data =
+            await NovaCart.request(
+                "/orders/my"
+            );
+
+
+        const orders =
+            data.orders ||
+            data;
+
+
+        if (!orders.length) {
+
+            container.innerHTML = `
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        📦
+                    </div>
+
+                    <h3>
+                        No orders yet
+                    </h3>
+
+                    <p>
+                        Your completed orders
+                        will appear here.
+                    </p>
+
+                    <a
+                        href="index.html"
+                        class="primary-button"
+                    >
+                        Start Shopping
+                    </a>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+
+        container.innerHTML =
+            orders.map(order => `
+
+                <article
+                    class="order-card"
+                >
+
+                    <div>
+
+                        <strong>
+                            Order #${String(
+                                order._id
+                            ).slice(-8)}
+                        </strong>
+
+                        <span>
+                            ${
+                                order.status ||
+                                "Placed"
+                            }
+                        </span>
+
+                    </div>
+
+
+                    <p>
+
+                        ${
+                            new Date(
+                                order.createdAt ||
+                                Date.now()
+                            ).toLocaleDateString(
+                                "en-IN"
+                            )
+                        }
+
+                    </p>
+
+
+                    <div class="order-items">
+
+                        ${
+                            (order.items || [])
+                            .map(item => `
+
+                                <div>
+
+                                    <span>
+                                        ${
+                                            item.name ||
+                                            "Product"
+                                        }
+                                        ×
+                                        ${
+                                            item.quantity ||
+                                            1
+                                        }
+                                    </span>
+
+                                    <strong>
+
+                                        ${NovaCart.money(
+                                            (item.price || 0) *
+                                            (item.quantity || 1)
+                                        )}
+
+                                    </strong>
+
+                                </div>
+
+                            `)
+                            .join("")
+                        }
+
+                    </div>
+
+
+                    <div class="order-total">
+
+                        <span>
+                            Total
+                        </span>
+
+                        <strong>
+
+                            ${NovaCart.money(
+                                order.total || 0
+                            )}
+
+                        </strong>
+
+                    </div>
+
+                </article>
+
+            `)
+            .join("");
+
+
+    } catch (error) {
+
+        container.innerHTML = `
+
+            <div class="empty-state">
+
+                <h3>
+                    Couldn't load orders
+                </h3>
+
+                <p>
+                    ${error.message}
+                </p>
+
+            </div>
+
+        `;
+    }
+}
+
+</script>
+
+</body>
+
+</html>

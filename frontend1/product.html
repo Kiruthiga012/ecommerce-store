@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Product | NovaCart</title>
+
+<link rel="stylesheet"
+      href="./assets/css/style.css">
+
+<link rel="stylesheet"
+      href="./assets/css/responsive.css">
+
+<link rel="stylesheet"
+      href="./assets/css/animations.css">
+
+</head>
+
+
+<body>
+
+
+<header class="main-header">
+
+<div class="container navbar">
+
+<a href="index.html"
+   class="brand">
+
+<span class="brand-icon">✦</span>
+
+<span class="brand-name">
+Nova<span>Cart</span>
+</span>
+
+</a>
+
+
+<div class="header-actions">
+
+<a href="cart.html"
+   class="icon-button">
+
+<i class="fa-solid fa-bag-shopping"></i>
+
+<span
+    class="action-count"
+    data-cart-count>
+0
+</span>
+
+</a>
+
+</div>
+
+</div>
+
+</header>
+
+
+<main class="section">
+
+<div class="container">
+
+<div
+    id="productDetail"
+    class="product-detail-container"
+>
+
+    <div class="loading-products">
+
+        <div class="spinner"></div>
+
+        <p>
+            Loading product...
+        </p>
+
+    </div>
+
+</div>
+
+</div>
+
+</main>
+
+
+<script src="./assets/js/app.js"></script>
+<script src="./assets/js/cart.js"></script>
+<script src="./assets/js/script.js"></script>
+
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadProduct
+);
+
+
+async function loadProduct() {
+
+    const container =
+        document.querySelector(
+            "#productDetail"
+        );
+
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const id =
+        params.get("id");
+
+
+    if (!id) {
+
+        container.innerHTML = `
+            <div class="empty-state">
+
+                <h3>
+                    Product not found
+                </h3>
+
+                <a
+                    href="index.html"
+                    class="primary-button"
+                >
+                    Back to Store
+                </a>
+
+            </div>
+        `;
+
+        return;
+    }
+
+
+    try {
+
+        const product =
+            await NovaCart.request(
+                `/products/${id}`
+            );
+
+
+        const item =
+            product.product ||
+            product;
+
+
+        const image =
+            item.image ||
+            item.imageUrl ||
+            "https://picsum.photos/700";
+
+
+        container.innerHTML = `
+
+            <div class="product-detail">
+
+                <div class="detail-image">
+
+                    <img
+                        src="${image}"
+                        alt="${item.name}"
+                    >
+
+                </div>
+
+
+                <div class="detail-content">
+
+                    <span class="section-label">
+
+                        ${item.brand || "NovaCart"}
+
+                    </span>
+
+
+                    <h1>
+
+                        ${item.name}
+
+                    </h1>
+
+
+                    <div class="product-rating">
+
+                        ★★★★★
+
+                        <strong>
+                            ${item.rating || "4.5"}
+                        </strong>
+
+                    </div>
+
+
+                    <p>
+
+                        ${
+                            item.description ||
+                            "Premium product selected for NovaCart customers."
+                        }
+
+                    </p>
+
+
+                    <h2>
+
+                        ${NovaCart.money(
+                            item.price
+                        )}
+
+                    </h2>
+
+
+                    <button
+                        class="primary-button"
+                        onclick='addToCartFromProduct()'
+                    >
+
+                        <i class="fa-solid fa-bag-shopping"></i>
+
+                        Add to Cart
+
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+
+        window.addToCartFromProduct =
+            function() {
+
+                addToCart(item);
+
+                showToast(
+                    "Added to cart",
+                    "Product added successfully."
+                );
+
+            };
+
+
+    } catch (error) {
+
+        container.innerHTML = `
+
+            <div class="empty-state">
+
+                <h3>
+                    Unable to load product
+                </h3>
+
+                <p>
+                    ${error.message}
+                </p>
+
+                <a
+                    href="index.html"
+                    class="primary-button"
+                >
+                    Back to Store
+                </a>
+
+            </div>
+
+        `;
+    }
+}
+
+</script>
+
+
+</body>
+
+</html>

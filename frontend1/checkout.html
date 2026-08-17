@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Checkout | NovaCart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"><link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="simple-header"><div class="wrap simple-header-inner"><a class="brand" href="index.html"><span class="brand-icon"><i class="fa-solid fa-bag-shopping"></i></span><span>Nova<span>Cart</span></span></a><div><i class="fa-solid fa-lock"></i> Secure Checkout</div></div></header>
+
+<main class="wrap checkout-page">
+  <div class="page-heading"><div><span>CHECKOUT</span><h1>Complete your order</h1><p>Enter your delivery details and choose a payment method.</p></div></div>
+
+  <div class="checkout-layout">
+    <form id="checkoutForm" class="checkout-form">
+      <section class="checkout-card">
+        <div class="checkout-card-title"><span>1</span><div><h2>Delivery address</h2><p>Where should we deliver your order?</p></div></div>
+        <div class="form-grid">
+          <label>Full name<input id="fullName" required></label>
+          <label>Phone number<input id="phone" required pattern="[0-9]{10}" placeholder="10 digit number"></label>
+          <label class="full">Address<input id="address" required placeholder="House / street / area"></label>
+          <label>City<input id="city" required></label>
+          <label>State<input id="state" required></label>
+          <label>PIN code<input id="pincode" required pattern="[0-9]{6}"></label>
+        </div>
+      </section>
+
+      <section class="checkout-card">
+        <div class="checkout-card-title"><span>2</span><div><h2>Payment method</h2><p>Choose how you want to pay.</p></div></div>
+        <label class="payment-option"><input type="radio" name="payment" value="COD" checked><i class="fa-solid fa-money-bill-wave"></i><div><strong>Cash on Delivery</strong><small>Pay when your order arrives</small></div></label>
+        <label class="payment-option"><input type="radio" name="payment" value="UPI"><i class="fa-solid fa-mobile-screen-button"></i><div><strong>UPI</strong><small>Demo payment option for this project</small></div></label>
+        <label class="payment-option"><input type="radio" name="payment" value="CARD"><i class="fa-regular fa-credit-card"></i><div><strong>Credit / Debit Card</strong><small>Demo payment option for this project</small></div></label>
+      </section>
+
+      <button class="btn-dark place-order" type="submit">Place order <i class="fa-solid fa-arrow-right"></i></button>
+      <div id="checkoutMessage" class="auth-message"></div>
+    </form>
+
+    <aside class="checkout-summary" id="checkoutSummary"></aside>
+  </div>
+</main>
+<script src="assets/js/checkout.js"></script>
+</body>
+</html>

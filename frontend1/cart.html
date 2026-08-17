@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Your Cart | NovaCart</title>
+
+<link rel="stylesheet"
+      href="./assets/css/style.css">
+
+<link rel="stylesheet"
+      href="./assets/css/responsive.css">
+
+<link rel="stylesheet"
+      href="./assets/css/animations.css">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<header class="main-header">
+
+    <div class="container navbar">
+
+        <a href="index.html"
+           class="brand">
+
+            <span class="brand-icon">
+                ✦
+            </span>
+
+            <span class="brand-name">
+                Nova<span>Cart</span>
+            </span>
+
+        </a>
+
+
+        <div class="header-actions">
+
+            <a href="index.html"
+               class="icon-button">
+
+                <i class="fa-solid fa-house"></i>
+
+            </a>
+
+
+            <a href="orders.html"
+               class="icon-button">
+
+                <i class="fa-solid fa-box"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-label">
+                    Your shopping bag
+                </span>
+
+                <h2>
+                    Ready to checkout?
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="cart-layout">
+
+            <div
+                id="cartItems"
+                class="cart-list"
+            >
+            </div>
+
+
+            <aside class="cart-summary">
+
+                <h3>
+                    Order Summary
+                </h3>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <strong id="cartSubtotal">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Shipping
+                    </span>
+
+                    <strong id="cartShipping">
+                        FREE
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Discount
+                    </span>
+
+                    <strong id="cartDiscount">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-total">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="cartTotal">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <button
+                    id="checkoutButton"
+                    class="primary-button checkout"
+                    onclick="checkoutCart()"
+                >
+
+                    Place Order
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+
+                <a
+                    href="index.html"
+                    class="secondary-button checkout"
+                >
+
+                    Continue Shopping
+
+                </a>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script src="./assets/js/app.js"></script>
+<script src="./assets/js/cart.js"></script>
+<script src="./assets/js/script.js"></script>
+<script src="./assets/js/ui.js"></script>
+
+</body>
+
+</html>
